@@ -48,6 +48,15 @@ body{min-width:320px;overflow-x:hidden}
 .grid,.card,.row,.field,.brand,.top,.cardhead{min-width:0}
 .grid>*{min-width:0}
 .card{overflow:hidden}
+/* Keep exchange ticker suggestions above neighboring dashboard cards. */
+.card:has(.autocomplete-wrap:focus-within){
+ position:relative;
+ z-index:100;
+ overflow:visible;
+}
+.card:has(.autocomplete-wrap:focus-within) .autocomplete-list{
+ z-index:110;
+}
 .row{flex-wrap:wrap}
 .field{min-width:0;flex:1 1 150px}
 input,select,textarea,button{max-width:100%;min-width:0}
